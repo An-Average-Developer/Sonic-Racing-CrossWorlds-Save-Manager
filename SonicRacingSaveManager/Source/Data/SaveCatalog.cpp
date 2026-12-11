@@ -28,6 +28,8 @@ const std::vector<std::wstring>& Drivers() {
         // Season 2 (2.0) DLC (the enum's other new ids have no character yet)
         L"Extnd28_Character28001", L"Extnd30_Character30001", L"Extnd32_Character32001", L"Extnd35_Character35001",
         L"Extnd35_Character35002",
+        // The McLaren Racing crossover (2026-12-09 update)
+        L"Extnd37_Character37001",
         // Season 2: the AI racers in colour (the Donpa Ticket shop's "Characters", 3 per character)
         L"SonicRacerColor01", L"SonicRacerColor02", L"SonicRacerColor03", L"TailsRacerColor01", L"TailsRacerColor02",
         L"TailsRacerColor03", L"KnucklesRacerColor01", L"KnucklesRacerColor02", L"KnucklesRacerColor03", L"AmyRacerColor01",
@@ -57,6 +59,7 @@ std::wstring DriverFamily(const std::wstring& id) {
     static const std::unordered_map<std::wstring, std::wstring> versions = {
         { L"SuperSonic", L"Sonic" },     { L"Werehog", L"Sonic" },        { L"Extnd19_Character19001", L"Sonic" },   // Classic Sonic
         { L"Extnd32_Character32001", L"Shadow" },   // Super Shadow (Grand Prix)
+        { L"Extnd37_Character37001", L"Sonic" },    // Sonic (McLaren Racing)
         { L"TailsPrime", L"Tails" },     { L"AmyPrime", L"Amy" },         { L"KnucklesPrime", L"Knuckles" },        // Nine, Rusty Rose, Dread
         { L"SageBlack", L"Sage" },       { L"Extnd20_Character20002", L"Extnd20_Character20001" },                  // Classic Amigo
     };

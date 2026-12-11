@@ -10,6 +10,15 @@ namespace SonicRacingSaveManager::Services::Changelog {
 
 const std::vector<Entry>& Entries() {
     static const std::vector<Entry> entries = {
+        { L"4.0.1.0", L"", {
+            L"## Additions",
+            L"- Save Editor: the Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion and SEGA voice festival horns can now be unlocked",
+            L"- Save Editor: Bayonetta and the new Sonic skin (McLaren Racing) can now be unlocked",
+            L"## Compatibility",
+            L"- Tickets Menu: ticket Freeze, Multiply and x500 updated for the game's December 9 update 2.0.1",
+            L"## Changes",
+            L"- Versions now have a 4th number (4.0.1.0) for small updates",
+        } },
         { L"4.0.0", L"[SAVE EDITOR UPDATE!]", {
             L"## Additions",
             L"- New Save Editor tab: edit any account's app.sav with the game's own pictures, names and sounds (the account is backed up before every save)",

@@ -77,9 +77,10 @@ std::optional<int64_t> Digits(const std::wstring& text) {
 void SaveEditorTab::StatsView(UI::Ui& ui, const Rect& r) {
     const M::Palette& p = M::P();
     const auto totals = save->StatNumbers();
+    const auto duels = save->DuelNumbers();
     const auto drivers = save->Usage(false);
     const auto machines = save->Usage(true);
-    if (totals.empty() && drivers.empty() && machines.empty()) {
+    if (totals.empty() && duels.empty() && drivers.empty() && machines.empty()) {
         BackupKit::EmptyState(ui, r, M::Icon::TrendingUp, Loc::Get("saveeditor_empty_title"), Loc::Get("saveeditor_stats_none"));
         return;
     }
@@ -105,6 +106,17 @@ void SaveEditorTab::StatsView(UI::Ui& ui, const Rect& r) {
         for (size_t k = 0; k < totals.size(); ++k)
             NumberCard(ui, totals[k], { r.x + (k % cols) * (cw + kGap), y + (k / cols) * (ch + kGap), cw, ch }, false, reveal, order++);
         y += ((totals.size() + cols - 1) / cols) * (ch + kGap) + 8.f;
+    }
+
+    // ── Duels and rivals ──
+    if (!duels.empty()) {
+        ui.g.Text(Loc::Get("saveeditor_stats_duels"), { r.x + 4.f, y, w, 22.f }, p.foreground.Fade(0.55f), group);
+        y += 26.f;
+        const int cols = std::clamp(static_cast<int>((w + kGap) / (240.f + kGap)), 1, static_cast<int>(duels.size()));
+        const float cw = (w - (cols - 1) * kGap) / cols, ch = 136.f;
+        for (size_t k = 0; k < duels.size(); ++k)
+            NumberCard(ui, duels[k], { r.x + (k % cols) * (cw + kGap), y + (k / cols) * (ch + kGap), cw, ch }, false, reveal, order++);
+        y += ((duels.size() + cols - 1) / cols) * (ch + kGap) + 8.f;
     }
 
     // ── A row per character / machine: picture, name, Races (and Wins) ──

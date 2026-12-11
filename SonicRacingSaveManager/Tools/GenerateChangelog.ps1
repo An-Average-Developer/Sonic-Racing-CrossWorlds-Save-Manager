@@ -21,8 +21,8 @@ $ErrorActionPreference = 'Stop'
 
 function Parse-Version([string]$v) {
     $parts = ($v -replace '[^0-9.]', '').Split('.') | ForEach-Object { [int]$_ }
-    while ($parts.Count -lt 3) { $parts += 0 }
-    return [version]::new($parts[0], $parts[1], $parts[2])
+    while ($parts.Count -lt 4) { $parts += 0 }
+    return [version]::new($parts[0], $parts[1], $parts[2], $parts[3])
 }
 
 # C++ wide-string escapes back to text: \" \\ and \xNNNN

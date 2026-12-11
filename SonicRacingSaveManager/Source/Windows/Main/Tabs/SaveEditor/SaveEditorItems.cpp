@@ -983,6 +983,13 @@ CurrencyLook LookOf(const std::string& key) {
     if (key == "gp_finishes") return { nullptr, nullptr, M::Icon::TrophyAward, Rgba(249, 115, 22) };
     if (key == "gadget_slots") return { nullptr, nullptr, M::Icon::Flash, Rgba(236, 72, 153) };
     if (key == "player_icon") return { nullptr, nullptr, M::Icon::Account, Rgba(100, 116, 139) };
+    // The statistics' duels and rivals
+    if (key == "duelstat_total_medals" || key == "duelstat_medals_spent") return { L"currency", L"medals", M::Icon::Medal, Rgba(234, 179, 8) };
+    if (key == "duelstat_medal_purchases") return { nullptr, nullptr, M::Icon::Storefront, Rgba(234, 179, 8) };
+    if (key == "duelstat_rival_races") return { nullptr, nullptr, M::Icon::SwapHorizontal, Rgba(239, 68, 68) };
+    if (key == "duelstat_rival_wins") return { nullptr, nullptr, M::Icon::Trophy, Rgba(239, 68, 68) };
+    if (key == "duelstat_team_wins") return { nullptr, nullptr, M::Icon::AccountSwitch, Rgba(20, 184, 166) };
+    if (key.rfind("duelstat_rival_level_", 0) == 0) return { nullptr, nullptr, M::Icon::TrendingUp, Rgba(249, 115, 22) };
     // The statistics' race totals
     if (key.rfind("stat_", 0) == 0) {
         static const std::unordered_map<std::string, std::pair<M::Icon, Color>> stats = {
@@ -1003,6 +1010,11 @@ CurrencyLook LookOf(const std::string& key) {
             { "stat_ShortCutRingCount", { M::Icon::TrendingUp, Rgba(16, 185, 129) } },
             { "stat_SelectedTravelRingCount", { M::Icon::Web, Rgba(14, 165, 233) } },
             { "stat_TimeTrialCount", { M::Icon::TimerOutline, Rgba(99, 102, 241) } },
+            // Season 2 (2.0)
+            { "stat_FirstFastChargeCount", { M::Icon::Flash, Rgba(59, 130, 246) } },
+            { "stat_TouchDashCount", { M::Icon::SwapHorizontal, Rgba(249, 115, 22) } },
+            { "stat_RingStoleCount", { M::Icon::StarCircle, Rgba(239, 68, 68) } },
+            { "stat_UltimateChargeCount", { M::Icon::Rocket, Rgba(168, 85, 247) } },
         };
         const auto it = stats.find(key);
         return it != stats.end() ? CurrencyLook{ nullptr, nullptr, it->second.first, it->second.second }
@@ -1046,6 +1058,13 @@ void SaveEditorTab::NumberCard(UI::Ui& ui, const SF::NumberField& f, const Rect&
     amount.ellipsis = true;
     const long long n = Counter(ui, UI::HashId(id, 0xC0), f.value, 0.6f);
     ui.g.Text(Grouped(n), { tx, c.y + 34.f, c.R() - tx - 16.f, big ? 40.f : 28.f }, p.foreground, amount);
+    // Shown only: what it is instead of the box
+    if (f.readOnly) {
+        TextStyle note = Style(11.f, DWRITE_FONT_WEIGHT_NORMAL, true);
+        note.ellipsis = true;
+        ui.g.Text(Loc::Get("saveeditor_stats_readonly"), { c.x + 16.f, c.B() - 14.f - 30.f, c.w - 32.f, 30.f }, p.foreground.Fade(0.5f), note);
+        return;
+    }
     // The box and Max, along the bottom
     const std::wstring maxText = Loc::Get("saveeditor_max");
     const float mw = TabKit::PillWidth(ui, maxText);

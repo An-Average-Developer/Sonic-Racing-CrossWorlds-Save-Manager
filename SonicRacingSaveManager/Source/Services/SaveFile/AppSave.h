@@ -115,6 +115,7 @@ struct NumberField {
     int64_t min = 0, max = INT32_MAX;
     int64_t suggested = 0; // what "Max" sets (a value the game shows well)
     bool currency = false; // tickets, Duel Medals, Red Star Rings...: the Currencies section's
+    bool readOnly = false; // shown only (a sum of several of the save's numbers)
 };
 
 // The game's statistics (_StatsData): a character's races and wins, a machine's races (DriverList /
@@ -233,6 +234,10 @@ public:
     // writes them), and the characters' / machines' races and wins
     std::vector<NumberField> StatNumbers() const;
     std::vector<StatUsage> Usage(bool machines) const;
+    // Statistics: duels and rivals, keys "duelstat_..." (the Duel Medals earned in all can be changed; the
+    // rest are sums of the game's per-character / per-category counts). The Duel Match's own record (wins,
+    // class, rank) is kept on SEGA's server, not in the save.
+    std::vector<NumberField> DuelNumbers() const;
     bool SetUsage(bool machines, const std::wstring& id, bool wins, int64_t value);
 
     // Play Missions: every period's, in the save's order

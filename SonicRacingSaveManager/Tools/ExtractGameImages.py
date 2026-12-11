@@ -346,6 +346,9 @@ def horn_extnd(n): return f'HORNTYPE_EXTND_{int(n):02d}'
 for f in files:
     if m := re.match(r'UI_CharaIcon_Extnd(\d\d)_Character(\d{3})\.uasset$', f):
         jobs.append(('driver', f'Extnd{m.group(1)}_Character{m.group(1)}{m.group(2)}', f[:-7]))
+    # (newer ones name the full id: UI_CharaIcon_Extnd37_Character37001)
+    elif m := re.match(r'UI_CharaIcon_Extnd(\d\d)_Character(\d{5})\.uasset$', f):
+        jobs.append(('driver', f'Extnd{m.group(1)}_Character{m.group(2)}', f[:-7]))
     elif m := re.match(r'UI_MachineIcon_([A-Z]{3}_\d\d)\.uasset$', f): jobs.append(('machine', m.group(1), f[:-7]))
     elif m := re.match(r'UI_PartsIcon_([A-Z]{3}_\d\d)_([FRW])\.uasset$', f):
         jobs.append(({'F': 'front', 'R': 'rear', 'W': 'tire'}[m.group(2)], m.group(1), f[:-7]))

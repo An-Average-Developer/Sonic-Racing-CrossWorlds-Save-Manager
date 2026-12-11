@@ -1,13 +1,10 @@
-4.0.0
+4.0.1.0
 ## Novedades
-Nueva pestaña Save Editor: edita el app.sav de cualquier cuenta con las imágenes, nombres y sonidos del propio juego (se hace una copia de la cuenta antes de cada guardado)
-Desbloquea o bloquea personajes, máquinas, piezas, colores, pegatinas, bocinas, auras, gadgets, títulos, desafíos y música, con Desbloquear todo en cada sección
-Tu garaje y tus presets de gadgets: crea máquinas, cambia sus piezas, color, bocina y aura, y rellena la placa de gadgets (también la ranura especial de la Temporada 2)
-Circuitos: resultados del Grand Prix, vueltas de Contrarreloj y Red Star Rings en todas las velocidades
-Perfil, monedas y estadísticas: nivel, tickets, Duel Medals, totales de carreras y las carreras y victorias de cada personaje
-Misiones: mira las misiones semanales y complétalas
-Saves de Nintendo Switch: abre el archivo app de una copia de JKSV y obtén un zip listo para restaurar en la consola
-Menú de Tickets: Duel Medals (Congelar, Multiplicar, x500) y anillos al máximo en carreras (offline)
+Save Editor: ya se pueden desbloquear las bocinas de festival de Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion y la voz de SEGA
+Save Editor: ya se pueden desbloquear Bayonetta y el nuevo aspecto de Sonic (McLaren Racing)
 
 ## Compatibilidad
-Actualizado para la Temporada 2: parches de tickets y los nuevos datos del save
+Menú de Tickets: Congelar, Multiplicar y x500 de tickets actualizados para la actualización 2.0.1 del juego del 9 de diciembre
+
+## Cambios
+Las versiones tienen ahora un cuarto número (4.0.1.0) para las actualizaciones pequeñas

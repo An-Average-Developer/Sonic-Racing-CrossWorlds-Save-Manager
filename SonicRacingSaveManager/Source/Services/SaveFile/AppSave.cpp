@@ -190,6 +190,15 @@ bool IsRankedTitle(const std::wstring& id) {
     return n >= 2000 && n <= 2005;
 }
 
+// Crossover characters the game gives for playing, not from a purchase: Bayonetta joins when you beat
+// her in a Rival Duel, Sonic (McLaren Racing) is the McLaren Racing crossover's (free). They go in the
+// save like any other character (bIsSelectable), so they can be unlocked here. The loc key says how.
+const char* EarnedCrossoverHint(const std::wstring& id) {
+    if (id == L"Extnd28_Character28001") return "savefile_unlock_rival_duel";
+    if (id == L"Extnd37_Character37001") return "savefile_unlock_free_crossover";
+    return nullptr;
+}
+
 bool IsDlc(ListId list, const std::wstring& id) {
     // The collab characters' music comes with their packs, like the characters
     if (list == ListId::Albums || list == ListId::Tracks) {
@@ -199,6 +208,7 @@ bool IsDlc(ListId list, const std::wstring& id) {
         return a && a->dlc;
     }
     if (list == ListId::HonorTitles) return id == L"307";
+    if (list == ListId::Drivers && EarnedCrossoverHint(id)) return false;
     // The festivals' horns (HORNTYPE_EXTND_..) are event rewards the save keeps, like their stickers
     if (list == ListId::Horns) return false;
     if (list == ListId::Stickers) {
@@ -458,6 +468,17 @@ std::vector<NumberField> AppSave::Numbers() const {
 }
 
 void AppSave::SetNumber(const std::string& key, int64_t value) {
+    // The Duel Medals earned in all (_UserDuelMedalData.Total, there once you have earned one)
+    if (key == "duelstat_total_medals") {
+        Props* duel = Section("_UserDuelMedalData");
+        Property* p = duel ? Gvas::Find(*duel, "Total") : nullptr;
+        const int64_t v = std::clamp<int64_t>(value, 0, INT32_MAX);
+        if (p && p->value.kind == Kind::Int && p->value.i != v) {
+            p->value.i = v;
+            dirty = true;
+        }
+        return;
+    }
     // The statistics' race totals
     if (key.rfind("stat_", 0) == 0) {
         Props* stats = Section("_StatsData");
@@ -601,6 +622,9 @@ std::vector<ItemRow> AppSave::Rows(ListId list) const {
                     // How the game says to get it (parts, auras)
                     if (const wchar_t* how = GameName(key + "#unlock")) row.hint = how;
                 }
+            }
+            if (list == ListId::Drivers) {
+                if (const char* how = EarnedCrossoverHint(id)) row.hint = Loc::Get(how);
             }
             // DLC: Steam gives it from your purchases; it is left as it is. What the save doesn't have is
             // listed too, as locked (not a slot the game doesn't use yet: one it has no name for)
@@ -1477,6 +1501,49 @@ std::vector<NumberField> AppSave::StatNumbers() const {
     // In the save's order (the game's: distance, time, races, wins, then what you did in them)
     for (const auto& p : details->value.props)
         if (p.value.kind == Kind::Int) out.push_back({ "stat_" + p.name, p.value.i, 0, INT32_MAX, 0, false });
+    return out;
+}
+
+std::vector<NumberField> AppSave::DuelNumbers() const {
+    std::vector<NumberField> out;
+    const auto sumOf = [](const Value* v) {
+        int64_t n = 0;
+        if (v)
+            for (const auto& e : v->items)
+                if (e.kind == Kind::Int) n += e.i;
+        return n;
+    };
+    AppSave& me = const_cast<AppSave&>(*this);
+    // Duel Medals: earned in all, spent in the exchange and how many things bought there
+    if (Props* duel = me.Section("_UserDuelMedalData"))
+        if (const Property* p = Gvas::Find(*duel, "Total"); p && p->value.kind == Kind::Int)
+            out.push_back({ "duelstat_total_medals", p->value.i, 0, INT32_MAX, 0, false });
+    if (Props* cur = me.Section("_UserCurrencyData")) {
+        const Value* spent = Gvas::Container(*cur, "DuelMedalConsumed", Kind::Array);
+        const Value* bought = Gvas::Container(*cur, "DuelMedalPurchases", Kind::Array);
+        if (spent) out.push_back({ "duelstat_medals_spent", sumOf(spent), 0, INT32_MAX, 0, false, true });
+        if (bought) out.push_back({ "duelstat_medal_purchases", sumOf(bought), 0, INT32_MAX, 0, false, true });
+    }
+    // The Grand Prix rivals: races they showed up in and you beat them (per character), and their level per
+    // speed class
+    if (Props* gp = me.Section("_UserGrandPrixData")) {
+        if (const Value* met = Gvas::Container(*gp, "RivalAppearanceCount", Kind::Array))
+            out.push_back({ "duelstat_rival_races", sumOf(met), 0, INT32_MAX, 0, false, true });
+        if (const Value* beat = Gvas::Container(*gp, "RivalWinCount", Kind::Array))
+            out.push_back({ "duelstat_rival_wins", sumOf(beat), 0, INT32_MAX, 0, false, true });
+        if (const Value* levels = Gvas::Container(*gp, "RivalLevels", Kind::Map))
+            for (const auto& [k, v] : levels->entries)
+                if (k.kind == Kind::Str && v.kind == Kind::Int)
+                    out.push_back({ "duelstat_rival_level_" + Text::Narrow(AfterColons(k.s)), v.i, 0, INT32_MAX, 0, false, true });
+    }
+    // Team races: the rival teams beaten
+    if (Props* party = me.Section("_UserPartyRaceData"))
+        if (const Value* wins = Gvas::Container(*party, "RivalTeamWinCounts", Kind::Map)) {
+            int64_t n = 0;
+            for (const auto& [k, v] : wins->entries)
+                if (v.kind == Kind::Int) n += v.i;
+            out.push_back({ "duelstat_team_wins", n, 0, INT32_MAX, 0, false, true });
+        }
     return out;
 }
 

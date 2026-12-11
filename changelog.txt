@@ -1,8 +1,19 @@
+4.0.1.0
+## Additions
+- Save Editor: the Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion and SEGA voice festival horns can now be unlocked
+- Save Editor: Bayonetta and the new Sonic skin (McLaren Racing) can now be unlocked
+
+## Compatibility
+- Tickets Menu: ticket Freeze, Multiply and x500 updated for the game's December 9 update 2.0.1
+
+## Changes
+- Versions now have a 4th number (4.0.1.0) for small updates
+
 4.0.0 [SAVE EDITOR UPDATE!]
 ## Additions
 - New Save Editor tab: edit any account's app.sav with the game's own pictures, names and sounds (the account is backed up before every save)
 - Unlock or lock characters, machines, parts, colours, stickers, horns, auras, gadgets, honor titles, challenges and music, with Unlock all everywhere
-- Your garage and gadget presets: build machines, change their parts, colour, horn and aura, and fill the gadget plate (Season 2 special slot too)
+- Your garage and gadget presets: build machines, change their parts, colour, horn and aura, and fill the gadget plate
 - Courses: Grand Prix results, Time Trial laps and Red Star Rings at every speed
 - Profile, currencies and statistics: level, tickets, Duel Medals, race totals and each character's races and wins
 - Play Missions: see the weekly missions and complete them
