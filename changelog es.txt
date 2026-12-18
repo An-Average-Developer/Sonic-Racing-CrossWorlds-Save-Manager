@@ -1,10 +1,8 @@
-4.0.1.0
+4.0.1.1
 ## Novedades
-Save Editor: ya se pueden desbloquear las bocinas de festival de Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion y la voz de SEGA
-Save Editor: ya se pueden desbloquear Bayonetta y el nuevo aspecto de Sonic (McLaren Racing)
+Save Editor: ya se pueden desbloquear los títulos de los festivales Encore
+Save Editor: ya se pueden desbloquear los títulos de la Legend Competition (los Top 10 / 100 / 1000 de cada ronda, de Emerald a Bronze Racer, y las Licenses)
+Save Editor: ya se pueden desbloquear los títulos de Duel Match (Duel Classes de la D a la S, Mythic Class y los títulos de Duelist de cada ronda)
 
-## Compatibilidad
-Menú de Tickets: Congelar, Multiplicar y x500 de tickets actualizados para la actualización 2.0.1 del juego del 9 de diciembre
-
-## Cambios
-Las versiones tienen ahora un cuarto número (4.0.1.0) para las actualizaciones pequeñas
+## Correcciones
+Save Editor: 21 títulos de honor (de algunos personajes y de los festivales Encore) se mostraban sin nombre

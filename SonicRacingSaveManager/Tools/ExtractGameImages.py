@@ -606,7 +606,7 @@ def honor_titles():
         d = tocs[u].read(i)
         h, N = zen_names(d)
         b = d[h:]
-        keys = [(m.start(), m.group().decode()) for m in re.finditer(rb'honortitle_title_\d+', b)]
+        keys = [(m.start(), m.group().decode()) for m in re.finditer(rb'honortitle_title_?\d+', b)]
         for k, (at, key) in enumerate(keys):
             # The row's id: an FName 37 bytes before the text's key (a struct header and the FText between)
             # (39 since the game's 2.0 update: its rows have more fields)

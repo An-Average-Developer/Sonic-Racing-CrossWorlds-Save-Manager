@@ -13,8 +13,8 @@
 #define APP_VERSION_MAJOR 4
 #define APP_VERSION_MINOR 0
 #define APP_VERSION_PATCH 1
-#define APP_VERSION_BUILD 0
-#define APP_VERSION_STRING "4.0.1.0"
+#define APP_VERSION_BUILD 1
+#define APP_VERSION_STRING "4.0.1.1"
 #endif
 
 // Exe properties (Explorer, Task Manager)

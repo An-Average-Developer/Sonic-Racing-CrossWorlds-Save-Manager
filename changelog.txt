@@ -1,3 +1,12 @@
+4.0.1.1
+## Additions
+- Save Editor: the Encore festivals' titles can now be unlocked
+- Save Editor: the Legend Competition titles (every round's Top 10 / 100 / 1000 and Emerald to Bronze Racer, and the Licenses) can now be unlocked
+- Save Editor: the Duel Match titles (Duel Classes D to S, Mythic Class and every round's Duelist titles) can now be unlocked
+
+## Bug Fixes
+- Save Editor: 21 honor titles (some characters' and Encore festivals') showed without their name
+
 4.0.1.0
 ## Additions
 - Save Editor: the Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion and SEGA voice festival horns can now be unlocked

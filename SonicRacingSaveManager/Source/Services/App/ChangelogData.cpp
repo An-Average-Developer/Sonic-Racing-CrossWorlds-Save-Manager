@@ -10,6 +10,10 @@ namespace SonicRacingSaveManager::Services::Changelog {
 
 const std::vector<Entry>& Entries() {
     static const std::vector<Entry> entries = {
+        { L"4.0.1.1", L"", {
+            L"## Additions",
+            L"- Save Editor: the Encore festivals' titles can now be unlocked",
+        } },
         { L"4.0.1.0", L"", {
             L"## Additions",
             L"- Save Editor: the Godzilla, McLaren Racing, Bayonetta, Metaphor: ReFantazio, Evangelion and SEGA voice festival horns can now be unlocked",
